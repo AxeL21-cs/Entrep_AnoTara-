@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Manrope:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #080705;
+  background: #fff7e8;
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.desktop-stage {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 34px;
+  background:
+    linear-gradient(135deg, rgba(247, 191, 22, 0.2), transparent 34%),
+    linear-gradient(45deg, rgba(8, 7, 5, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(8, 7, 5, 0.045) 25%, transparent 25%),
+    #fff7e8;
+  background-size:
+    auto,
+    42px 42px,
+    42px 42px,
+    auto;
+}
+
+.desktop-stage::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  content: '';
+  background: linear-gradient(180deg, transparent, rgba(8, 7, 5, 0.09));
+  pointer-events: none;
+}
+
+.stage-text {
+  position: absolute;
+  left: clamp(28px, 7vw, 120px);
+  top: 10vh;
+  color: rgba(8, 7, 5, 0.18);
+  user-select: none;
+}
+
+.stage-text p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.stage-text span {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(56px, 10vw, 128px);
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.phone-hardware {
+  position: relative;
+  z-index: 1;
+  width: min(420px, calc((100svh - 32px) * 0.4976));
+  height: min(844px, calc(100svh - 32px));
+  min-width: 320px;
+  padding: clamp(8px, 1vw, 12px);
+  border: clamp(8px, 1vw, 12px) solid #080705;
+  border-radius: clamp(44px, 5vw, 58px);
+  background: #080705;
+  box-shadow:
+    0 40px 120px rgba(8, 7, 5, 0.36),
+    0 18px 42px rgba(90, 58, 9, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(32px, 4vw, 42px);
+  background: #fffcf4;
+}
+
+.phone-notch {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 40;
+  width: 132px;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 0 0 20px 20px;
+  background: #080705;
+}
+
+.phone-button {
+  position: absolute;
+  width: 4px;
+  border-radius: 999px;
+  background: #211f1b;
+}
+
+.phone-button-left {
+  left: -16px;
+  top: 164px;
+  height: 86px;
+}
+
+.phone-button-right {
+  right: -16px;
+  top: 214px;
+  height: 118px;
+}
+
+.app-ui {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(247, 191, 22, 0.09), transparent 24%),
+    #fffcf4;
+}
+
+.screen-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar,
+.screen-scroll {
+  scrollbar-width: none;
+}
+
+.food-grain {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.campus-lines {
+  background:
+    linear-gradient(to top, rgba(255, 247, 232, 0.16), transparent 72%),
+    repeating-linear-gradient(90deg, transparent 0 26px, rgba(247, 191, 22, 0.25) 27px 28px);
+  clip-path: polygon(0 65%, 12% 42%, 18% 52%, 24% 34%, 30% 54%, 40% 38%, 48% 62%, 56% 32%, 63% 55%, 71% 44%, 81% 62%, 90% 48%, 100% 66%, 100% 100%, 0 100%);
+}
+
+.map-paper {
+  background:
+    radial-gradient(circle at 50% 52%, rgba(247, 191, 22, 0.18), transparent 24%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    #f8edd9;
+  background-size:
+    auto,
+    34px 34px,
+    34px 34px,
+    auto;
+}
+
+.ano-leaflet-map {
+  z-index: 0;
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  background: #edf3f7;
+}
+
+.ano-leaflet-map .leaflet-tile {
+  filter: saturate(0.82) contrast(0.98) brightness(1.03);
+}
+
+.ano-leaflet-map .leaflet-control-container {
+  display: none;
+}
+
+.ano-map-marker,
+.ano-user-marker {
+  background: transparent;
+  border: 0;
+}
+
+.ano-map-marker-pulse,
+.ano-map-marker-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.ano-map-marker-pulse {
+  width: 34px;
+  height: 34px;
+  animation: marker-pulse 1.9s ease-out infinite;
+}
+
+.ano-map-marker-dot {
+  width: 22px;
+  height: 22px;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 24px rgba(8, 7, 5, 0.25);
+}
+
+.ano-user-marker-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.16);
+  transform: translate(-50%, -50%);
+  animation: user-pulse 2.2s ease-out infinite;
+}
+
+.ano-user-marker-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border: 4px solid #fff;
+  border-radius: 999px;
+  background: #2563eb;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+  transform: translate(-50%, -50%);
+}
+
+.ano-user-marker-label {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: #080705;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  padding: 7px 10px;
+  transform: translateX(-50%);
+  box-shadow: 0 12px 24px rgba(8, 7, 5, 0.22);
+}
+
+.ano-map-popup .leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  box-shadow: 0 18px 42px rgba(8, 7, 5, 0.2);
+}
+
+.ano-map-popup .leaflet-popup-content {
+  margin: 12px;
+}
+
+.ano-map-popup .leaflet-popup-tip {
+  box-shadow: 0 8px 22px rgba(8, 7, 5, 0.12);
+}
+
+.marker-pulse {
+  animation: marker-pulse 1.9s ease-out infinite;
+}
+
+.user-pulse {
+  animation: user-pulse 2.2s ease-out infinite;
+}
+
+.user-pulse-delayed {
+  animation: user-pulse 2.2s ease-out infinite;
+  animation-delay: 0.55s;
+}
+
+@keyframes marker-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.32;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes user-pulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .desktop-stage {
+    display: block;
+    min-height: 100svh;
+    padding: 0;
+    background: #fffcf4;
+  }
+
+  .desktop-stage::after,
+  .stage-text,
+  .phone-notch,
+  .phone-button {
+    display: none;
+  }
+
+  .phone-hardware {
+    width: 100vw;
+    height: 100svh;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .phone-screen {
+    border-radius: 0;
+  }
+}
